@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 segundos, 1 regalo · 10 seconds, 1 gift</title>
+<meta name="description" content="Un juego navideño para repartir los regalos en familia, con retos rápidos en español e inglés. A Christmas game for handing out the family gifts, with quick challenges in Spanish and English.">
+<meta name="theme-color" content="#0d2f9e">
+<link rel="canonical" href="https://matthewgpatterson.github.io/regalo/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthewgpatterson.github.io/regalo/">
+<meta property="og:title" content="10 segundos, 1 regalo · 10 seconds, 1 gift">
+<meta property="og:description" content="Un juego navideño para repartir los regalos en familia, con retos rápidos en español e inglés. A Christmas game for handing out the family gifts, with quick challenges in Spanish and English.">
+<meta property="og:image" content="https://matthewgpatterson.github.io/regalo/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un calendario de estampillas navideñas con luces y un árbol / A calendar of Christmas stamps with lights and a tree">
+<meta property="og:locale" content="es_LA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=f743cc8f">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="papers"></defs><defs>
+<filter id="rough" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<canvas id="cal" aria-hidden="true"></canvas>
+<svg id="lights" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+
+<main id="home">
+  <h1><span lang="es">10 segundos, 1 regalo</span> <span lang="en">10 seconds, 1 gift</span><svg class="ring" viewBox="0 0 142 110" preserveAspectRatio="none" aria-hidden="true"><path d="M70 9C30 8 6 30 8 57c2 30 34 46 70 43 38-3 60-26 57-52C132 20 98 5 58 12M66 4C34 6 3 26 4 60c1 26 36 45 78 41" fill="none" stroke="#fffefb" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h1>
+  <div class="perf"><div class="paper form">
+    <div>
+      <div class="ask"><label for="name"><span lang="es">¿Quiénes juegan?</span> <span lang="en">Who’s playing?</span></label><p id="count"><span lang="es">El calendario sortea los nombres.</span> <span lang="en">The calendar draws the names.</span></p></div>
+      <form id="addf"><input id="name" autocomplete="off" maxlength="400" placeholder="Ana, Luis, Emma…"><button class="btn"><span lang="es">Agregar</span> <span lang="en">Add</span></button></form>
+      <ul id="chips"></ul>
+    </div>
+    <div>
+      <p class="lab"><span lang="es">Regalos</span> <span lang="en">Gifts</span></p>
+      <div class="gifts"><button type="button" class="step" data-do="gift" data-arg="-1" aria-label="Un regalo menos / One gift fewer">−</button><output id="gifts">17</output><button type="button" class="step" data-do="gift" data-arg="1" aria-label="Un regalo más / One more gift">+</button></div>
+      <button type="button" class="btn main big" id="start" data-do="begin" data-main><span lang="es">Empezar</span> <span lang="en">Start</span></button>
+      <button type="button" class="btn" data-do="rules"><span lang="es">Reglas</span> <span lang="en">Rules</span></button>
+      <button type="button" class="btn" id="new" data-do="ask" hidden><span lang="es">Nueva partida</span> <span lang="en">New game</span></button>
+    </div>
+    <div class="near"><p lang="es"><b>Ten cerca:</b> servilletas, 2 galletas, 2 cucharas, 2 vasos con agua, 2 cojines, una silla y una mesa.</p><p lang="en"><b>Keep nearby:</b> napkins, 2 cookies, 2 spoons, 2 cups of water, 2 cushions, a chair and a table.</p></div>
+  </div></div>
+  <div class="share"><nav class="tools" id="sound"></nav></div>
+</main>
+
+<main id="stage" hidden></main>
+<div id="flash"></div>
+
+<dialog id="rules" aria-label="Reglas / Rules">
+  <h2 tabindex="-1"><span lang="es">Cómo se juega</span> <span lang="en">How to play</span></h2>
+  <ol>
+    <li><b>1</b><p lang="es">Dos personas, una pantalla, un reto corto.</p><p lang="en">Two people, one screen, one quick challenge.</p></li>
+    <li><b>2</b><p lang="es">Primero sale solo el tópico. Se abre la puerta y el sorteo elige a dos personas sin regalo. ¿No quieren? Pasan el turno a dos voluntarios.</p><p lang="en">First you see only the topic. The door opens and the draw picks two people without a gift. Don’t want it? Pass your turn to two volunteers.</p></li>
+    <li><b>3</b><p lang="es">Se juega hasta que alguien gane, y esa persona elige un regalo. Solo algunos retos tienen reloj, campana o música.</p><p lang="en">You play until someone wins, and that person picks a gift. Only a few challenges use a clock, a bell or music.</p></li>
+    <li><b>4</b><p lang="es">La última persona sin regalo se lo gana con un reto a solas. Puede cambiar de tópico una sola vez.</p><p lang="en">The last person without a gift earns it with a solo challenge. They can switch topics only once.</p></li>
+    <li><b>5</b><p lang="es">No hay que comprar nada: todo está en la pantalla o en la casa.</p><p lang="en">Nothing to buy: everything is on screen or around the house.</p></li>
+  </ol>
+  <div class="judge"><p lang="es">Quien maneja la pantalla es el jurado: decide y toca el nombre de quien gana. Hay sonido en algunas rondas, así que suban el volumen.</p><p lang="en">Whoever runs the screen is the judge: they decide and tap the winner’s name. Some rounds use sound, so turn the volume up.</p></div>
+  <button type="button" class="btn main" data-do="close" data-main><span lang="es">Listo</span> <span lang="en">Got it</span></button>
+</dialog>
+<dialog id="pick" aria-label="Elegir voluntarios / Pick volunteers"></dialog>
+<dialog id="ask" aria-label="Nueva partida / New game">
+  <h2><span lang="es">¿Empezar de cero?</span> <span lang="en">Start over?</span></h2>
+  <p style="margin-bottom:1.2em"><span lang="es">Se borran los puntos. Los nombres se quedan.</span> <span lang="en">Points are erased. Names stay.</span></p>
+  <div class="row"><button type="button" class="btn main" data-do="fresh"><span lang="es">Borrar y empezar</span> <span lang="en">Erase and start</span></button><button type="button" class="btn" data-do="close" data-main><span lang="es">Volver</span> <span lang="en">Go back</span></button></div>
+</dialog>
+
+<script src="art.js?v=bf67f8fc"></script>
+<script src="challenges.js?v=cf2c39bb"></script>
+<script src="music.js?v=da74fdf0"></script>
+<script src="three.min.js?v=58d8f7f3"></script>
+<script src="calendar.js?v=c81ac00e"></script>
+<script src="game.js?v=ea237c68"></script>
+</body>
+</html>
