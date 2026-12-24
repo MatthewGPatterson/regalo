@@ -255,7 +255,7 @@ window.makeCalendar = (canvas) => {
     home: () => {
       if (vh >= vw) return { x: 9, y: -7, z: 73 / (2 * tan), tx: vw / vh > 0.7 ? 10 : 12.5, ty: -11.3, sx: 0.5, sy: 0.318, roll: 0, fov: FOV, bx: 24.6, by: 0.8 };
       const seen = 30.3 * vh / (0.655 * vw), z = seen / (2 * tan), sy = 0.855 + 11.16 / seen, up = (at2) => (sy - at2) * seen * (z - 3) / z;
-      return { x: 0, y: 0, z, tx: 0, ty: 0, sx: 0.3475, sy, roll: 0, fov: FOV, bx: 24.2, by: Math.min(up(0.24) - 10.05, up(1.02) + 12.5) };
+      return { x: 0, y: 0, z, tx: 0, ty: 0, sx: 0.3475, sy, roll: 0, fov: FOV, bx: 24.2, by: Math.min(up(0.285) - 10.05, up(1.02) + 12.5) };
     },
     board: (r) => ({ x: 0, y: 0, z: Math.max((H + 0.3) / (2 * tan) * vh / r.h, (W + 0.3) / (2 * tan) * vh / r.w), tx: 0, ty: 0, ...at(r), roll: 0, fov: FOV, bx: 25.5, by: -2.2 }),
     door: (id, r) => {
